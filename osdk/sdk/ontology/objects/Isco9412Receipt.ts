@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningEquipment } from './CleaningEquipment.js';
+import type { Isco9412SchemeEntry } from './Isco9412SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FoodSafetyRecord {
+export namespace Isco9412Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionType'
-    | 'isCompliant'
-    | 'measuredValue'
-    | 'notes'
-    | 'recordedAt'
-    | 'recordId'
-    | 'unitOfMeasure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cleaningEquipments: CleaningEquipment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9412SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace FoodSafetyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'ReceiptId'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'RootCid'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'StorageBackend'
      */
-    readonly recordId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitOfMeasure'
-     */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace FoodSafetyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FoodSafetyRecord, FoodSafetyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9412Receipt, Isco9412Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyRecord.Props = keyof FoodSafetyRecord.Props,
-  > = $Osdk.Instance<FoodSafetyRecord, OPTIONS, K>;
+    K extends keyof Isco9412Receipt.Props = keyof Isco9412Receipt.Props,
+  > = $Osdk.Instance<Isco9412Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyRecord.Props = keyof FoodSafetyRecord.Props,
+    K extends keyof Isco9412Receipt.Props = keyof Isco9412Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FoodSafetyRecord extends $ObjectTypeDefinition {
+export interface Isco9412Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FoodSafetyRecord';
-  primaryKeyApiName: 'recordId';
+  apiName: 'Isco9412Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FoodSafetyRecord.ObjectSet;
-    props: FoodSafetyRecord.Props;
-    linksType: FoodSafetyRecord.Links;
-    strictProps: FoodSafetyRecord.StrictProps;
-    requiredProps: 'recordId';
-    apiName: 'FoodSafetyRecord';
-    description: 'An auditable record of temperature checks, hygiene inspections, or contamination events.';
-    displayName: 'Food Safety Record';
+    objectSet: Isco9412Receipt.ObjectSet;
+    props: Isco9412Receipt.Props;
+    linksType: Isco9412Receipt.Links;
+    strictProps: Isco9412Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9412Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9412.';
+    displayName: 'ISCO-9412 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface FoodSafetyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cleaningEquipments: $ObjectMetadata.Link<CleaningEquipment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9412SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface FoodSafetyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionType'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'ReceiptId'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'RootCid'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'SchemeEntryId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'StorageBackend'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitOfMeasure'
-       */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface FoodSafetyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FoodSafetyRecord';
+    rid: 'ri.Isco9412Receipt';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FoodSafetyRecord = {
+export const Isco9412Receipt = {
   type: 'object',
-  apiName: 'FoodSafetyRecord',
+  apiName: 'Isco9412Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FoodSafetyRecord',
+    rid: 'ri.Isco9412Receipt',
   },
-} satisfies FoodSafetyRecord & { internalDoNotUseMetadata: { rid: string } } as FoodSafetyRecord;
+} satisfies Isco9412Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9412Receipt;
