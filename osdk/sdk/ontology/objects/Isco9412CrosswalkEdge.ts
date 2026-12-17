@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PracticeActorSession } from './PracticeActorSession.js';
+import type { Isco9412ConceptNode } from './Isco9412ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorDecision {
+export namespace Isco9412CrosswalkEdge {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decidedAt'
-    | 'decisionId'
-    | 'decisionOutcome'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHardInvariant'
-    | 'rationale'
-    | 'sessionId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingSession: $SingleLinkAccessor<PracticeActorSession>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9412ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +58,9 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecidedAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionOutcome'
-     */
-    readonly decisionOutcome: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardInvariant'
+     *   display name: 'MappingRelation'
      */
-    readonly isHardInvariant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernorDecision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorDecision, GovernorDecision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9412CrosswalkEdge, Isco9412CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDecision.Props = keyof GovernorDecision.Props,
-  > = $Osdk.Instance<GovernorDecision, OPTIONS, K>;
+    K extends keyof Isco9412CrosswalkEdge.Props = keyof Isco9412CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9412CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDecision.Props = keyof GovernorDecision.Props,
+    K extends keyof Isco9412CrosswalkEdge.Props = keyof Isco9412CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorDecision extends $ObjectTypeDefinition {
+export interface Isco9412CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorDecision';
-  primaryKeyApiName: 'decisionId';
+  apiName: 'Isco9412CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorDecision.ObjectSet;
-    props: GovernorDecision.Props;
-    linksType: GovernorDecision.Links;
-    strictProps: GovernorDecision.StrictProps;
-    requiredProps: 'decisionId';
-    apiName: 'GovernorDecision';
-    description: 'A decision record produced by the KitchenSupportGovernor during the :govern state-graph node.';
-    displayName: 'Governor Decision';
+    objectSet: Isco9412CrosswalkEdge.ObjectSet;
+    props: Isco9412CrosswalkEdge.Props;
+    linksType: Isco9412CrosswalkEdge.Links;
+    strictProps: Isco9412CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9412CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9412 concepts to external registries.';
+    displayName: 'ISCO-9412 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingSession: $ObjectMetadata.Link<PracticeActorSession, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9412ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'decisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +193,9 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecidedAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionOutcome'
-       */
-      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardInvariant'
+       *   display name: 'MappingRelation'
        */
-      isHardInvariant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'OntologyVerificationState'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorDecision';
+    rid: 'ri.Isco9412CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'decisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorDecision = {
+export const Isco9412CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorDecision',
+  apiName: 'Isco9412CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'decisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorDecision',
+    rid: 'ri.Isco9412CrosswalkEdge',
   },
-} satisfies GovernorDecision & { internalDoNotUseMetadata: { rid: string } } as GovernorDecision;
+} satisfies Isco9412CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9412CrosswalkEdge;

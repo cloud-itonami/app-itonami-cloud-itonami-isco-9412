@@ -1,5 +1,3 @@
-export { completeDishwashingTask } from './actions/completeDishwashingTask.js';
-export { escalateGovernorDecision } from './actions/escalateGovernorDecision.js';
-export { logFoodSafetyInspection } from './actions/logFoodSafetyInspection.js';
-export { openPracticeActorSession } from './actions/openPracticeActorSession.js';
-export { registerCleaningEquipment } from './actions/registerCleaningEquipment.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
